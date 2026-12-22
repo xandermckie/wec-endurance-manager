@@ -26,7 +26,7 @@ def _format_headline(season, category, context):
         try:
             headline = template.format(**safe)
         except (KeyError, ValueError, IndexError):
-            headline = template
+            continue  # never show a raw {placeholder}
         if headline not in existing:
             indices[category] = (idx + 1) % len(templates)
             return headline
@@ -78,7 +78,7 @@ def _ambient_headline(season, lookup, rng, existing):
         try:
             headline = template.format(**{k: str(v) for k, v in ctx.items() if v is not None})
         except (KeyError, ValueError, IndexError):
-            headline = template
+            continue
         if headline not in existing:
             return headline
     return None

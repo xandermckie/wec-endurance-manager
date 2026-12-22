@@ -2,6 +2,7 @@ import random
 
 from season import (
     CLASSES,
+    _record_round_news,
     advance_season,
     can_trade,
     finale_complete,
@@ -32,6 +33,21 @@ def test_sim_round_advances(season):
     for cls in CLASSES:
         rows = standings_table(season, class_name=cls)
         assert all(r["rounds"] == 1 for r in rows)
+
+
+def test_news_never_shows_raw_placeholders(season):
+    lookup = league_lookup(season)
+    sim_rest_of_regular(season, lookup, rng=random.Random(3))
+    assert season["news_feed"]
+    assert not [h for h in season["news_feed"] if "{" in h]
+
+
+def test_upset_headline_names_the_winner(season):
+    entry = {"name": "Test 6 Hours"}
+    winner = {"status": "Classified", "team_name": "Underdog Racing", "grid": 9}
+    _record_round_news(season, entry, {CLASSES[0]: [winner]})
+    upset = season["news_feed"][0]
+    assert "Underdog Racing" in upset and "P9" in upset
 
 
 def test_transfer_deadline_closes(season):

@@ -437,7 +437,7 @@ def _record_round_news(season, round_entry, classification_by_class):
             append_news(
                 season,
                 "upset",
-                winner=winner["team_name"],
+                team=winner["team_name"],
                 race=round_entry["name"],
                 grid=winner.get("grid"),
             )
