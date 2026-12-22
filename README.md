@@ -5,9 +5,23 @@ Hypercar or LMGT3 squad, sign drivers, manage your budget, run the eight-round W
 from the Qatar 1812 km to the Bahrain finale, and chase the Drivers', Teams' and Manufacturers'
 titles.
 
+<p align="center">
+  <img src="docs/media/demo.gif" alt="Choosing a team, signing drivers, and simulating four rounds of the season" width="820">
+</p>
+
 It is a racing reimagining of a classic sports-manager loop: choose a team → build a squad →
 run a season of races → fight for the championship → recruit young drivers → roll into the next
 season as drivers age, develop and retire.
+
+| Pick a team and a difficulty | Race a season, two classes at once |
+| --- | --- |
+| ![Pick a team and a difficulty](docs/media/choose-team.png) | ![Race a season, two classes at once](docs/media/season.png) |
+
+| Sign drivers inside your budget | Manage your squad |
+| --- | --- |
+| ![Sign drivers inside your budget](docs/media/market.png) | ![Manage your squad](docs/media/squad.png) |
+
+**Built with:** Python, Flask, and Jinja templates. Races, contracts, driver aging, and rival team principals are all simulated in plain Python. See [Project structure](#project-structure).
 
 ## Requirements
 
@@ -17,6 +31,8 @@ season as drivers age, develop and retire.
 ## Setup
 
 ```bash
+git clone https://github.com/xandermckie/wec-endurance-manager.git
+cd wec-endurance-manager
 python3 -m venv .venv
 source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
